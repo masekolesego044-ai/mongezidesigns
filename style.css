@@ -1,0 +1,1167 @@
+/* =========================================================
+   M.I.N.D. OS
+   Version 1.0.0
+   Designed by Calloway Studios™
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:#05070A;
+
+    color:#FFFFFF;
+
+    overflow:hidden;
+
+}
+
+
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+
+:root{
+
+    --bg:#05070A;
+
+    --bg2:#0D1117;
+
+    --glass:rgba(255,255,255,.07);
+
+    --glass-border:rgba(255,255,255,.10);
+
+    --text:#FFFFFF;
+
+    --text-soft:rgba(255,255,255,.70);
+
+    --primary:#5CC8FF;
+
+    --secondary:#7C5CFF;
+
+    --success:#00E38C;
+
+    --danger:#FF5C7A;
+
+    --radius:28px;
+
+    --transition:.35s ease;
+
+}
+
+
+/* =========================================================
+   WEBSITE CONTAINER
+   ========================================================= */
+
+#website{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+/* =========================================================
+   LOADER
+   ========================================================= */
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:var(--bg);
+
+    z-index:999999;
+
+}
+
+.loader-content{
+
+    width:min(500px,90%);
+
+    text-align:center;
+
+}
+
+.loader-status{
+
+    color:var(--primary);
+
+    letter-spacing:6px;
+
+    font-size:.8rem;
+
+    margin-bottom:20px;
+
+}
+
+.loader-content h1{
+
+    font-family:"Space Grotesk",sans-serif;
+
+    font-size:4rem;
+
+    margin-bottom:15px;
+
+}
+
+.loader-subtitle{
+
+    color:var(--text-soft);
+
+    margin-bottom:40px;
+
+}
+
+.loading-bar{
+
+    width:100%;
+
+    height:6px;
+
+    border-radius:999px;
+
+    background:#1A1F29;
+
+    overflow:hidden;
+
+}
+
+.loading-progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+
+/* =========================================================
+   ANIMATED BACKGROUND
+   ========================================================= */
+
+.background{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    background:var(--bg);
+
+}
+
+.gradient{
+
+    position:absolute;
+
+    width:1200px;
+
+    height:1200px;
+
+    left:-350px;
+
+    top:-350px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(92,200,255,.20),
+        transparent 70%
+    );
+
+    filter:blur(120px);
+
+    animation:floatGradient 18s ease-in-out infinite;
+
+}
+
+.orb{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+}
+
+.orb1{
+
+    width:350px;
+
+    height:350px;
+
+    background:var(--primary);
+
+    top:18%;
+
+    right:-120px;
+
+    opacity:.12;
+
+    animation:floatOrb1 14s ease-in-out infinite;
+
+}
+
+.orb2{
+
+    width:500px;
+
+    height:500px;
+
+    background:var(--secondary);
+
+    bottom:-180px;
+
+    left:28%;
+
+    opacity:.08;
+
+    animation:floatOrb2 20s ease-in-out infinite;
+
+}
+
+.grid{
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+    background-size:80px 80px;
+
+    mask-image:linear-gradient(
+        to bottom,
+        transparent,
+        white 25%,
+        white 75%,
+        transparent
+    );
+
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes floatGradient{
+
+0%{transform:translate(0,0);}
+50%{transform:translate(260px,180px);}
+100%{transform:translate(0,0);}
+
+}
+
+@keyframes floatOrb1{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-120px);}
+100%{transform:translateY(0);}
+
+}
+
+@keyframes floatOrb2{
+
+0%{transform:translateX(0);}
+50%{transform:translateX(180px);}
+100%{transform:translateX(0);}
+
+}/* =========================================================
+   M.I.N.D. OS TOP BAR
+========================================================= */
+
+.os-topbar{
+
+    position:fixed;
+
+    top:24px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:min(1400px,95%);
+
+    height:74px;
+
+    padding:0 28px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:blur(28px);
+
+    -webkit-backdrop-filter:blur(28px);
+
+    border-radius:999px;
+
+    z-index:1000;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.08);
+
+}
+
+/* ---------------- LOGO ---------------- */
+
+.os-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-family:"Space Grotesk",sans-serif;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    font-size:.95rem;
+
+}
+
+.logo-dot{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    box-shadow:0 0 18px var(--primary);
+
+}
+
+/* ---------------- NAVIGATION ---------------- */
+
+.os-nav{
+
+    display:flex;
+
+    gap:34px;
+
+}
+
+.os-nav a{
+
+    text-decoration:none;
+
+    color:rgba(255,255,255,.70);
+
+    font-size:.92rem;
+
+    font-weight:500;
+
+    transition:var(--transition);
+
+    position:relative;
+
+}
+
+.os-nav a:hover{
+
+    color:white;
+
+}
+
+/* Animated underline */
+
+.os-nav a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--primary);
+
+    transition:.35s;
+
+}
+
+.os-nav a:hover::after{
+
+    width:100%;
+
+}
+
+/* ---------------- STATUS ---------------- */
+
+.os-status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:.82rem;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+}
+
+.online-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:var(--success);
+
+    box-shadow:0 0 18px var(--success);
+
+    animation:onlinePulse 2s infinite;
+
+}
+
+/* ---------------- Animation ---------------- */
+
+@keyframes onlinePulse{
+
+    0%{
+
+        transform:scale(.8);
+
+        opacity:.6;
+
+    }
+
+    50%{
+
+        transform:scale(1.15);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(.8);
+
+        opacity:.6;
+
+    }
+
+}/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.workspace{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    display:grid;
+
+    grid-template-columns:1fr 500px 360px;
+
+    align-items:center;
+
+    gap:60px;
+
+    padding:120px 6% 60px;
+
+    z-index:2;
+
+}
+
+/* =========================================================
+   LEFT PANEL
+========================================================= */
+
+.workspace-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.eyebrow{
+
+    color:var(--primary);
+
+    font-size:.9rem;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
+
+    font-weight:600;
+
+}
+
+.workspace-left h1{
+
+    font-family:"Space Grotesk",sans-serif;
+
+    font-size:4.5rem;
+
+    line-height:.95;
+
+    margin-bottom:30px;
+
+    max-width:700px;
+
+}
+
+.description{
+
+    color:var(--text-soft);
+
+    line-height:1.9;
+
+    font-size:1.08rem;
+
+    max-width:650px;
+
+    margin-bottom:40px;
+
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.workspace-buttons{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+.launch-btn{
+
+    padding:16px 34px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #8BD8FF
+    );
+
+    color:#05070A;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.launch-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 40px rgba(92,200,255,.30);
+
+}
+
+.glass-btn{
+
+    padding:16px 34px;
+
+    border-radius:999px;
+
+    border:1px solid rgba(255,255,255,.10);
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.glass-btn:hover{
+
+    background:rgba(255,255,255,.10);
+
+}
+
+/* =========================================================
+   CENTER
+========================================================= */
+
+.workspace-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* =========================================================
+   RIGHT
+========================================================= */
+
+.workspace-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+
+}/* =========================================================
+   HELMET CORE
+========================================================= */
+
+.helmet-core{
+
+    position:relative;
+
+    width:520px;
+    height:520px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.core-circle{
+
+   width:260px;
+    height:260px;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:blur(40px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-family:"Space Grotesk",sans-serif;
+
+    font-size:2rem;
+
+    color:var(--primary);
+
+    z-index:5;
+
+    animation:floatCore 6s ease-in-out infinite;
+
+}
+
+.core-ring{
+
+    position:absolute;
+
+    width:400px;
+
+    height:400px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(92,200,255,.18);
+
+    animation:spin 16s linear infinite;
+
+}
+
+.ring2{
+
+    width:420px;
+
+    height:420px;
+
+    border-color:rgba(124,92,255,.18);
+
+    animation-direction:reverse;
+
+    animation-duration:24s;
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes floatCore{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-16px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+/* =========================================================
+   SYSTEM CARDS
+========================================================= */
+
+.system-card{
+
+    padding:24px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(28px);
+
+    transition:.35s;
+
+}
+
+.system-card:hover{
+
+    transform:translateY(-6px);
+
+    background:rgba(255,255,255,.08);
+
+}
+
+.system-card small{
+
+    display:block;
+
+    color:var(--primary);
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+
+    font-size:.75rem;
+
+}
+
+.system-card h3{
+
+    font-family:"Space Grotesk",sans-serif;
+
+    font-size:1.3rem;
+
+    margin-bottom:10px;
+
+}
+
+.system-card p{
+
+    color:var(--text-soft);
+
+    line-height:1.7;
+
+}
+/* =========================================================
+   AI CORE EFFECTS
+========================================================= */
+
+.helmet-core{
+
+    animation:coreFloat 6s ease-in-out infinite;
+
+}
+
+.core-circle{
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 0 60px rgba(92,200,255,.15),
+        inset 0 0 40px rgba(255,255,255,.03);
+
+}
+
+/* Rotating light */
+
+.core-circle::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-40%;
+
+    background:conic-gradient(
+        transparent,
+        rgba(92,200,255,.45),
+        transparent,
+        rgba(124,92,255,.35),
+        transparent
+    );
+
+    animation:rotateGlow 7s linear infinite;
+
+}
+
+/* Glass center */
+
+.core-circle::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:10px;
+
+    border-radius:50%;
+
+    background:rgba(10,12,18,.95);
+
+    border:1px solid rgba(255,255,255,.05);
+
+}
+
+/* Keep text above everything */
+
+.core-circle{
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+}
+
+.core-circle{
+
+    z-index:5;
+
+}
+
+.core-circle{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.core-circle{
+
+    isolation:isolate;
+
+}
+
+.core-circle{
+
+    color:var(--primary);
+
+}
+
+.core-circle{
+
+    text-shadow:0 0 18px rgba(92,200,255,.5);
+
+}
+
+.core-circle{
+
+    position:relative;
+
+}
+
+.core-circle{
+
+    font-family:"Space Grotesk",sans-serif;
+
+}
+
+.core-circle{
+
+    font-size:2rem;
+
+}
+
+.core-circle{
+
+    z-index:10;
+
+}
+
+.core-circle{
+
+    pointer-events:none;
+
+}
+
+.core-circle{
+
+    overflow:hidden;
+
+}
+
+.core-circle span{
+
+    position:relative;
+
+    z-index:20;
+
+}
+
+/* Animations */
+
+@keyframes rotateGlow{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes coreFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}/* =========================================================
+   LIQUID GLASS
+========================================================= */
+
+.os-topbar,
+.system-card,
+.glass-btn,
+.os-status{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* Moving reflection */
+
+.os-topbar::before,
+.system-card::before,
+.glass-btn::before,
+.os-status::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-150%;
+
+    left:-60%;
+
+    width:45%;
+
+    height:400%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.14),
+
+        rgba(255,255,255,.35),
+
+        rgba(255,255,255,.14),
+
+        transparent
+
+    );
+
+    transform:rotate(22deg);
+
+    transition:1.2s;
+
+}
+
+/* Hover shimmer */
+
+.os-topbar:hover::before,
+.system-card:hover::before,
+.glass-btn:hover::before,
+.os-status:hover::before{
+
+    left:160%;
+
+}
+
+/* Better glass */
+
+.os-topbar,
+.system-card{
+
+    backdrop-filter:blur(30px) saturate(180%);
+    -webkit-backdrop-filter:blur(30px) saturate(180%);
+
+    border:1px solid rgba(255,255,255,.12);
+
+}
+
+/* Soft inner highlight */
+
+.os-topbar::after,
+.system-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:1px;
+
+    border-radius:inherit;
+
+    pointer-events:none;
+
+    background:linear-gradient(
+
+        180deg,
+
+        rgba(255,255,255,.08),
+
+        transparent 35%
+
+    );
+
+}
